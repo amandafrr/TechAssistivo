@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acesso administrativo do TechAssistivo.">
+  <title>Login do Administrador | TechAssistivo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pagina-login">
+  <main class="login-container">
+
+    <a class="login-voltar" href="index.html">
+      ← Voltar para o site
+    </a>
+
+    <section class="login-cartao" aria-labelledby="tituloLogin">
+
+      <div class="login-marca">
+        <span class="logo-icone" aria-hidden="true">♿</span>
+        <span>Tech<span style="color:#1769e0">Assistivo</span></span>
+      </div>
+
+      <h1 id="tituloLogin">Área do administrador</h1>
+      <p class="login-descricao">
+        Entre com seu usuário e sua senha.
+      </p>
+
+      <form id="formLogin">
+        <div class="login-campo">
+          <label for="usuario">Usuário</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            placeholder="Digite seu usuário"
+            autocomplete="username"
+            required>
+        </div>
+
+        <div class="login-campo">
+          <label for="senha">Senha</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <button class="login-enviar" type="submit">
+          Entrar
+        </button>
+      </form>
+
+      <p class="login-aviso" id="avisoLogin" role="status">
+        Acesso permitido somente aos integrantes autorizados.
+      </p>
+
+    </section>
+
+    <p class="login-rodape">
+      TechAssistivo • Tecnologia e inclusão para todos
+    </p>
+
+  </main>
+
+  <script>
+    // CONTAS AUTORIZADAS COM AS NOVAS SENHAS
+    const usuariosAutorizados = {
+      "guilherme": "Bomba2003@",
+      "amanda": "545232",
+      "raissa": "carro321@",
+      "iasmim": "0105"
+    };
+
+    document.getElementById("formLogin").addEventListener("submit", function(evento) {
+      evento.preventDefault();
+
+      const usuario = document
+        .getElementById("usuario")
+        .value.trim().toLowerCase();
+
+      const senha = document.getElementById("senha").value;
+
+      const aviso = document.getElementById("avisoLogin");
+
+      if (
+        Object.prototype.hasOwnProperty.call(usuariosAutorizados, usuario) &&
+        usuariosAutorizados[usuario] === senha
+      ) {
+        aviso.textContent = "Login realizado com sucesso! Redirecionando...";
+        aviso.style.color = "green";
+        
+        // Redireciona para a página inicial passando o usuário e o modo admin na URL
+        setTimeout(function() {
+          window.location.href = "index.html?admin=true&user=" + encodeURIComponent(usuario);
+        }, 1000);
+      } else {
+        aviso.textContent = "Usuário ou senha incorretos. Acesso não permitido.";
+        aviso.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>

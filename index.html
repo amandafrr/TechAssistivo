@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechAssistivo: guia completo de tecnologias assistivas físicas e digitais, aplicativos em português e apoio aos estudos.">
+    <title>TechAssistivo | Tecnologia e inclusão para todos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Link visível ao navegar com TAB. Ajuda usuários de teclado a pular o menu. -->
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO FIXO -->
+    <header class="cabecalho">
+        <div class="container barra-topo">
+            <div class="bloco-logo" style="display: flex; flex-direction: column; align-items: flex-start; width: 100%;">
+                <!-- Aviso do Modo ADM maior -->
+                <div id="espacoAvisoAdm"></div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <a class="logo" href="#inicio" aria-label="TechAssistivo - voltar ao início">
+                        <span class="logo-icone" aria-hidden="true">♿</span>
+                        <span>Tech<span>Assistivo</span></span>
+                    </a>
+
+                    <button
+                        class="botao-menu"
+                        id="botaoMenu"
+                        type="button"
+                        aria-label="Abrir menu principal"
+                        aria-expanded="false"
+                        aria-controls="menuPrincipal">
+                        <span aria-hidden="true">☰</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="menu-principal" id="menuPrincipal" aria-label="Menu principal">
+                <a href="#inicio">Início</a>
+                <a href="#tecnologias">Equipamentos Físicos</a>
+                <a href="#aplicativos">Tecnologias & Apps</a>
+                <a href="#estudos">Apoio ao Estudante</a>
+                <a href="#sobre">O que é?</a>
+                <a href="login.html" class="link-admin">Área do ADM</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Botão flutuante de Voltar (Histórico) -->
+    <button
+        class="botao-voltar-historico"
+        id="botaoVoltarHistorico"
+        type="button"
+        aria-label="Voltar à posição anterior"
+        title="Voltar">
+        <span class="icone-seta" aria-hidden="true">⬆</span>
+        <span class="texto-botao-voltar">Voltar</span>
+    </button>
+
+    <!-- Botão flutuante de acessibilidade -->
+    <button
+        class="botao-acessibilidade"
+        id="botaoAcessibilidade"
+        type="button"
+        aria-label="Abrir menu de acessibilidade"
+        aria-expanded="false"
+        aria-controls="painelAcessibilidade">
+        <span aria-hidden="true">♿</span>
+        <span class="texto-botao-acessibilidade">Acessibilidade</span>
+    </button>
+
+    <aside
+        class="painel-acessibilidade"
+        id="painelAcessibilidade"
+        aria-label="Opções de acessibilidade"
+        aria-hidden="true">
+        <div class="painel-cabecalho">
+            <h2>Acessibilidade</h2>
+            <button id="fecharAcessibilidade" class="botao-fechar" type="button" aria-label="Fechar menu de acessibilidade">×</button>
+        </div>
+
+        <p>Escolha uma opção para ajustar o site.</p>
+
+        <div class="grupo-acessibilidade">
+            <span class="titulo-grupo">Tamanho da fonte</span>
+            <div class="linha-botoes">
+                <button id="diminuirFonte" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
+                <button id="fonteNormal" type="button">Normal</button>
+                <button id="aumentarFonte" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+            </div>
+        </div>
+
+        <div class="grupo-acessibilidade">
+            <span class="titulo-grupo">Aparência</span>
+            <button id="altoContraste" type="button">◐ Alto contraste</button>
+            <button id="modoClaro" type="button">☀ Modo claro</button>
+            <button id="modoEscuro" type="button">☾ Modo escuro</button>
+        </div>
+
+        <div class="grupo-acessibilidade">
+            <span class="titulo-grupo">Leitura em voz alta</span>
+            <button id="lerPagina" type="button">🔊 Ler texto da página</button>
+            <button id="pararLeitura" type="button">■ Parar leitura</button>
+        </div>
+
+        <p class="aviso-leitura" id="statusLeitura" aria-live="polite"></p>
+    </aside>
+
+    <main id="conteudo-principal">
+        <!-- ====================== INÍCIO ====================== -->
+        <section class="hero" id="inicio" aria-labelledby="tituloPrincipal">
+            <div class="container hero-conteudo">
+                <div class="hero-texto">
+                    <span class="etiqueta">Acessibilidade • Educação • Tecnologia</span>
+
+                    <h1 id="tituloPrincipal">Tecnologia e inclusão <span>para todos.</span></h1>
+
+                    <p>
+                        O TechAssistivo ajuda você a conhecer tecnologias, ferramentas,
+                        aplicativos e sites que podem facilitar o seu dia a dia, o uso autônomo da
+                        tecnologia e principalmente os seus estudos, reunindo ferramentas com apoio
+                        e tradução para o português brasileiro.
+                    </p>
+
+                    <div class="acoes-hero">
+                        <a class="botao primario" href="#aplicativos">Ver Aplicativos e Sites</a>
+                        <a class="botao secundario" href="#estudos">Apoio ao Estudante</a>
+                    </div>
+                </div>
+
+                <div class="hero-imagem">
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80"
+                        alt="Pessoa usando um computador portátil para estudar e acessar tecnologia">
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================== COMO PODEMOS AJUDAR ====================== -->
+        <section class="secao secao-clara" id="ajuda" aria-labelledby="tituloAjuda">
+            <div class="container">
+                <div class="cabecalho-secao centralizado">
+                    <span class="etiqueta">Navegação Guiada</span>
+                    <h2 id="tituloAjuda">Como podemos ajudar você?</h2>
+                    <p>Clique em uma necessidade para ler os equipamentos físicos e soluções recomendadas.</p>
+                </div>
+
+                <div class="grade-ajuda">
+                    <a class="card-ajuda" href="#tec-visual">
+                        <span class="icone-card" aria-hidden="true">👁</span>
+                        <strong>Tenho dificuldade visual</strong>
+                        <span>Ver leitores, óculos, linhas Braille e lupas.</span>
+                    </a>
+
+                    <a class="card-ajuda" href="#tec-auditiva">
+                        <span class="icone-card" aria-hidden="true">👂</span>
+                        <strong>Tenho dificuldade auditiva</strong>
+                        <span>Ver aparelhos, implantes e sistemas FM.</span>
+                    </a>
+
+                    <a class="card-ajuda" href="#tec-motora">
+                        <span class="icone-card" aria-hidden="true">⌨</span>
+                        <strong>Tenho dificuldade física ou motora</strong>
+                        <span>Ver mouses adaptados e comandos de voz.</span>
+                    </a>
+
+                    <a class="card-ajuda" href="#tec-estudos">
+                        <span class="icone-card" aria-hidden="true">📚</span>
+                        <strong>Preciso de apoio nos estudos</strong>
+                        <span>Ver réguas, abafadores e ferramentas para foco.</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================== EQUIPAMENTOS E RECURSOS FÍSICOS ====================== -->
+        <section class="secao" id="tecnologias" aria-labelledby="tituloTecnologias">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <span class="etiqueta">Guia de Hardware e Dispositivos</span>
+                    <h2 id="tituloTecnologias">Equipamentos e Recursos Físicos</h2>
+                    <p>
+                        Conheça os equipamentos físicos, dispositivos adaptados e acessórios táteis essenciais
+                        para cada tipo de necessidade.
+                    </p>
+                </div>
+
+                <div class="grade-tecnologias">
+                    <article class="card-tecnologia" id="tec-visual" data-categoria-tech="visual">
+                        <div class="topo-card">
+                            <span class="icone-card azul" aria-hidden="true">👁</span>
+                            <div style="flex-grow: 1;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <h3 class="titulo-card-editavel">1. Deficiência Visual (Cegueira e Baixa Visão)</h3>
+                                    <div class="controles-adm-secao" style="display: none; gap: 4px;"></div>
+                                </div>
+                                <p class="descricao-categoria">Dispositivos para leitura tátil, áudio, ampliação e orientação.</p>
+                            </div>
+                        </div>
+
+                        <!-- Área onde o painel de exclusão por checkbox aparecerá inline -->
+                        <div class="painel-exclusao-inline" style="display: none;"></div>
+
+                        <div class="subsecao-tech">
+                            <h4>🕶 Equipamentos e Ferramentas Físicas</h4>
+                            <div class="lista-detalhada">
+                                <div class="item-detalhado">
+                                    <strong>Óculos Inteligentes (OrCam MyEye)</strong>
+                                    <p>Dispositivo vestível acoplado à haste dos óculos que lê textos e reconhece cédulas.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=OrCam+MyEye+comprar+brasil" target="_blank" rel="noopener noreferrer">🔍 Consultar fornecedores <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Lupas Eletrônicas Portáteis</strong>
+                                    <p>Dispositivos com telas digitais que ampliam textos com ajuste de contraste e cores.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=lupa+eletronica+portatil+tecnologia+assistiva" target="_blank" rel="noopener noreferrer">🔍 Ver Lupas Eletrônicas <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Linha Braille / Display Braille</strong>
+                                    <p>Equipamento que traduz instantaneamente texto digital em relevo Braille dinâmico.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=linha+braille+display+braille" target="_blank" rel="noopener noreferrer">🔍 Consultar Linhas Braille <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Bengala Longa e Máquinas Braille</strong>
+                                    <p>Instrumentos essenciais de mobilidade urbana e escrita mecânica.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=bengala+longa+reglete+puncao+maquina+braille" target="_blank" rel="noopener noreferrer">🔍 Consultar Bengalas e Materiais Braille <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="botao-ver-apps" type="button" data-acao-filtro="visual">Ver aplicativos para Deficiência Visual ↓</button>
+                    </article>
+
+                    <article class="card-tecnologia" id="tec-motora" data-categoria-tech="motora">
+                        <div class="topo-card">
+                            <span class="icone-card azul" aria-hidden="true">⌨</span>
+                            <div style="flex-grow: 1;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <h3 class="titulo-card-editavel">2. Deficiência Física ou Motora</h3>
+                                    <div class="controles-adm-secao" style="display: none; gap: 4px;"></div>
+                                </div>
+                                <p class="descricao-categoria">Equipamentos de controle adaptado, acionadores e hardware.</p>
+                            </div>
+                        </div>
+
+                        <div class="painel-exclusao-inline" style="display: none;"></div>
+
+                        <div class="subsecao-tech">
+                            <h4>🦽 Equipamentos Físicos e Hardware Adaptado</h4>
+                            <div class="lista-detalhada">
+                                <div class="item-detalhado">
+                                    <strong>Mouses Adaptados e Colmeias</strong>
+                                    <p>Trackballs grandes e colmeias que evitam acionamento indesejado de teclas.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=mouse+adaptado+colibri+tecnologia+assistiva" target="_blank" rel="noopener noreferrer">🔍 Consultar Mouses e Teclados <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Acionadores de Pressão, Contato ou Sopro (Sip-and-Puff)</strong>
+                                    <p>Botões e tubos pneumáticos ativados por sopro para controlar computadores e ligar eletrônicos.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=acionador+de+pressao+sopro+tecnologia+assistiva+comprar" target="_blank" rel="noopener noreferrer">🔍 Consultar Acionadores <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Rastreadores Oculares (Eye Trackers)</strong>
+                                    <p>Sensores infravermelhos que controlam o cursor apenas com o movimento dos olhos.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=eye+tracker+tecnologia+assistiva" target="_blank" rel="noopener noreferrer">🔍 Ver Eye Trackers <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="botao-ver-apps" type="button" data-acao-filtro="motora">Ver aplicativos para Deficiência Motora ↓</button>
+                    </article>
+
+                    <article class="card-tecnologia" id="tec-auditiva" data-categoria-tech="auditiva">
+                        <div class="topo-card">
+                            <span class="icone-card azul" aria-hidden="true">👂</span>
+                            <div style="flex-grow: 1;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <h3 class="titulo-card-editavel">3. Deficiência Auditiva</h3>
+                                    <div class="controles-adm-secao" style="display: none; gap: 4px;"></div>
+                                </div>
+                                <p class="descricao-categoria">Dispositivos de amplificação sonora e sistemas sem fio.</p>
+                            </div>
+                        </div>
+
+                        <div class="painel-exclusao-inline" style="display: none;"></div>
+
+                        <div class="subsecao-tech">
+                            <h4>🧏 Dispositivos Físicos e Aparelhos</h4>
+                            <div class="lista-detalhada">
+                                <div class="item-detalhado">
+                                    <strong>Aparelhos Auditivos (AASI) e Implante Coclear</strong>
+                                    <p>Amplificadores sonoros personalizados e implantes cirúrgicos para reabilitação auditiva.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=aparelho+auditivo+aasi+implante+coclear+brasil" target="_blank" rel="noopener noreferrer">🔍 Consultar Aparelhos e Implantes <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Sistemas FM e Microfones Remotos</strong>
+                                    <p>Transmissor de áudio direto para sala de aula sem interferência de ruídos.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=sistema+fm+para+deficiencia+auditiva+escola" target="_blank" rel="noopener noreferrer">🔍 Consultar Sistemas FM <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="botao-ver-apps" type="button" data-acao-filtro="auditiva">Ver aplicativos para Deficiência Auditiva ↓</button>
+                    </article>
+
+                    <article class="card-tecnologia" id="tec-estudos" data-categoria-tech="estudos">
+                        <div class="topo-card">
+                            <span class="icone-card azul" aria-hidden="true">📚</span>
+                            <div style="flex-grow: 1;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <h3 class="titulo-card-editavel">4. Dificuldades de Aprendizagem (Dislexia, TDAH)</h3>
+                                    <div class="controles-adm-secao" style="display: none; gap: 4px;"></div>
+                                </div>
+                                <p class="descricao-categoria">Ferramentas físicas e táteis para foco e concentração.</p>
+                            </div>
+                        </div>
+
+                        <div class="painel-exclusao-inline" style="display: none;"></div>
+
+                        <div class="subsecao-tech">
+                            <h4>🎧 Recursos Físicos de Apoio</h4>
+                            <div class="lista-detalhada">
+                                <div class="item-detalhado">
+                                    <strong>Abafadores de Ruído e Fones Ativos</strong>
+                                    <p>Eliminam ruídos do ambiente para foco total em estudantes com TDAH ou Autismo.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=abafador+de+ruido+fone+cancelamento+ativo+tdah+autismo+comprar" target="_blank" rel="noopener noreferrer">🔍 Consultar Abafadores e Fones <span aria-hidden="true">↗</span></a>
+                                </div>
+                                <div class="item-detalhado">
+                                    <strong>Réguas de Leitura e Fidget Toys</strong>
+                                    <p>Auxiliam na leitura isolada de textos e autorregulação motora.</p>
+                                    <a class="link-compra" href="https://www.google.com/search?q=regua+de+leitura+dislexia+fidget+toys+comprar" target="_blank" rel="noopener noreferrer">🔍 Consultar Réguas e Fidget Toys <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="botao-ver-apps" type="button" data-acao-filtro="estudos">Ver aplicativos para Estudos ↓</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================== APLICATIVOS E SITES ====================== -->
+        <section class="secao secao-cinza" id="aplicativos" aria-labelledby="tituloAplicativos">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <span class="etiqueta">Ferramentas Digitais com Suporte ao Português</span>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                        <h2 id="tituloAplicativos" style="margin: 0;">Tecnologias Assistivas & Apps</h2>
+                        <div id="controlesAppAdm" style="display: none; gap: 4px;"></div>
+                    </div>
+                    <p style="margin-top: 14px;">
+                        Explore softwares, leitores, navegadores e sites adaptados em português brasileiro.
+                    </p>
+                </div>
+
+                <!-- Painel de exclusão inline para aplicativos -->
+                <div id="painelExclusaoAppInline" class="painel-exclusao-inline" style="display: none;"></div>
+
+                <div class="filtros" aria-label="Filtrar ferramentas por categoria">
+                    <button class="filtro ativo" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button class="filtro" type="button" data-filtro="visual" aria-pressed="false">Visual</button>
+                    <button class="filtro" type="button" data-filtro="auditiva" aria-pressed="false">Auditiva</button>
+                    <button class="filtro" type="button" data-filtro="motora" aria-pressed="false">Motora</button>
+                    <button class="filtro" type="button" data-filtro="estudos" aria-pressed="false">Estudos e Foco</button>
+                </div>
+
+                <div class="grade-aplicativos" id="listaFerramentas">
+                    <article class="card-app" data-categoria="visual estudos">
+                        <div class="app-icone" aria-hidden="true">🔊</div>
+                        <div class="app-conteudo">
+                            <span class="tag">Visual • Gratuito</span>
+                            <h3>NVDA</h3>
+                            <p>Leitor de tela gratuito e em português para Windows.</p>
+                            <a class="botao pequeno" href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">Acessar <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card-app" data-categoria="motora estudos">
+                        <div class="app-icone" aria-hidden="true">📷</div>
+                        <div class="app-conteudo">
+                            <span class="tag">Motora • Gratuito</span>
+                            <h3>Enable Viacam (eViacam)</h3>
+                            <p>Controla o cursor do mouse através dos movimentos da cabeça usando a webcam.</p>
+                            <a class="botao pequeno" href="https://eviacam.crea-si.com/" target="_blank" rel="noopener noreferrer">Acessar <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card-app" data-categoria="visual">
+                        <div class="app-icone" aria-hidden="true">🤝</div>
+                        <div class="app-conteudo">
+                            <span class="tag">Visual • Assistência</span>
+                            <h3>Be My Eyes</h3>
+                            <p>Conecta pessoas cegas a voluntários por vídeo ao vivo com suporte em português.</p>
+                            <a class="botao pequeno" href="https://www.bemyeyes.com/language/portuguese" target="_blank" rel="noopener noreferrer">Acessar <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card-app" data-categoria="auditiva estudos">
+                        <div class="app-icone" aria-hidden="true">💬</div>
+                        <div class="app-conteudo">
+                            <span class="tag">Auditiva • Google</span>
+                            <h3>Transcrição Instantânea</h3>
+                            <p>Transforma fala em texto em tempo real no celular.</p>
+                            <a class="botao pequeno" href="https://www.android.com/accessibility/live-transcribe/" target="_blank" rel="noopener noreferrer">Saiba mais <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card-app" data-categoria="auditiva">
+                        <div class="app-icone" aria-hidden="true">🤟</div>
+                        <div class="app-conteudo">
+                            <span class="tag">Libras • Governo</span>
+                            <h3>VLibras</h3>
+                            <p>Suíte de ferramentas que traduz conteúdos digitais para a Língua Brasileira de Sinais.</p>
+                            <a class="botao pequeno" href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" target="_blank" rel="noopener noreferrer">Acessar <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card-app" data-categoria="motora estudos">
+                        <div class="app-icone" aria-hidden="true">🎙</div>
+                        <div class="app-conteudo">
+                            <span class="tag">Motora • Windows</span>
+                            <h3>Acesso por Voz</h3>
+                            <p>Recurso nativo para controlar o computador inteiro usando comandos de voz.</p>
+                            <a class="botao pequeno" href="https://support.microsoft.com/pt-br/windows/usar-o-acesso-por-voz-para-controlar-o-pc" target="_blank" rel="noopener noreferrer">Saiba mais <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="area-expansao-ferramentas">
+                    <button class="botao-expandir" id="botaoExpandirFerramentas" type="button" aria-expanded="false">
+                        ➕ Ver lista ampliada com mais softwares e opções complementares
+                    </button>
+                </div>
+
+                <div class="conteudo-expandido-ferramentas" id="conteudoExpandido" hidden>
+                    <h3>💡 Opções Complementares de Softwares e Sites</h3>
+                    <ul>
+                        <li><strong>Visual:</strong> JAWS (leitor pago), VoiceOver (Apple), TalkBack (Android), DOSVOX (UFRJ), Seeing AI (Microsoft), Google Lookout, Lazarillo (GPS adaptado).</li>
+                        <li><strong>Motora:</strong> Camera Mouse (Boston College), Clickless Mouse, OptiKey (teclado virtual para rastreador ocular), SVP Teclados Preditivos.</li>
+                        <li><strong>Auditiva:</strong> Hand Talk, Rybená, WebCaptioner, legendas automáticas em português do YouTube/Zoom/Meet.</li>
+                        <li><strong>Estudos e Foco:</strong> OpenDyslexic (fonte para dislexia), Helperbird, Focus To-Do (Pomodoro/TDAH).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================== APOIO AO ESTUDANTE ====================== -->
+        <section class="secao" id="estudos" aria-labelledby="tituloEstudos">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <span class="etiqueta">Prática na Escola e Faculdade</span>
+                    <h2 id="tituloEstudos">Apoio ao Estudante na Prática</h2>
+                    <p>Veja como as tecnologias assistivas auxiliam nos estudos em quatro pilares:</p>
+                </div>
+
+                <div class="painel-estudos-expandido">
+                    <article class="card-estudo-detalhe">
+                        <h3>📖 Leitura Acessível</h3>
+                        <p>Sintetizadores de voz, réguas de leitura e ajustes de contraste para dislexia e baixa visão.</p>
+                    </article>
+
+                    <article class="card-estudo-detalhe">
+                        <h3>✍ Produção de Textos</h3>
+                        <p>Ditado por voz, engrossadores de lápis e teclados adaptados para redação.</p>
+                    </article>
+
+                    <article class="card-estudo-detalhe">
+                        <h3>🎬 Acompanhamento de Aulas</h3>
+                        <p>Transcritores em tempo real, sistemas FM sem fio e legendas automáticas.</p>
+                    </article>
+
+                    <article class="card-estudo-detalhe">
+                        <h3>🗓 Organização e Foco</h3>
+                        <p>Abafadores de ruído, método Pomodoro e agendas com lembretes visuais.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================== SOBRE ====================== -->
+        <section class="secao secao-azul" id="sobre" aria-labelledby="tituloSobre">
+            <div class="container sobre-grid">
+                <div>
+                    <span class="etiqueta etiqueta-clara">Entenda o conceito</span>
+                    <h2 id="tituloSobre">O que é Tecnologia Assistiva?</h2>
+
+                    <p class="texto-destaque">
+                        “Tecnologia assistiva é o conjunto de recursos, equipamentos e ferramentas
+                        que promovem a autonomia de pessoas com deficiência.”
+                    </p>
+
+                    <p>
+                        Na educação, esses recursos facilitam a leitura, a escrita, a comunicação, o acesso a aulas e a organização da rotina.
+                    </p>
+
+                    <a class="botao claro" href="#inicio">Voltar ao início</a>
+                </div>
+
+                <div class="quadro-sobre" aria-label="Resumo dos benefícios">
+                    <h3>Benefícios principais:</h3>
+                    <ul>
+                        <li><span aria-hidden="true">✓</span> Garante independência no dia a dia.</li>
+                        <li><span aria-hidden="true">✓</span> Facilita a aprendizagem na escola.</li>
+                        <li><span aria-hidden="true">✓</span> Suporte completo em português.</li>
+                        <li><span aria-hidden="true">✓</span> Promove igualdade de oportunidades.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+            <div>
+                <a class="logo logo-rodape" href="#inicio">
+                    <span class="logo-icone" aria-hidden="true">♿</span>
+                    <span>Tech<span>Assistivo</span></span>
+                </a>
+                <p>Guia de tecnologia assistiva, acessibilidade e apoio aos estudos.</p>
+            </div>
+
+            <div class="integrantes">
+                <h2>Projeto acadêmico</h2>
+                <p>Integrantes: Guilherme, Amanda, Raissa e Iasmim.</p>
+                <p>Curso Técnico em Informática.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+
+    <!-- SCRIPT DO MODO ADMINISTRADOR (PAINEL INLINE COM CHECKBOX) -->
+    <script>
+      (function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('admin') !== 'true') return;
+
+        const usuarioLogado = urlParams.get('user') || 'Administrador';
+        const nomeFormatado = usuarioLogado.charAt(0).toUpperCase() + usuarioLogado.slice(1);
+
+        // Aviso do Modo ADM no topo
+        const espacoAvisoAdm = document.getElementById('espacoAvisoAdm');
+        if (espacoAvisoAdm) {
+          espacoAvisoAdm.innerHTML = `
+            <div class="aviso-admin-ativo">
+              <span class="admin-icone" aria-hidden="true">🛠️</span>
+              <span class="admin-status">
+                <span class="admin-status-titulo">PAINEL ADM</span>
+                <span class="admin-status-detalhe"><span class="admin-ponto" aria-hidden="true"></span> Modo administrador ativo · <strong>${nomeFormatado}</strong></span>
+              </span>
+              <a class="admin-sair" href="index.html">Sair <span aria-hidden="true">↗</span></a>
+            </div>
+          `;
+        }
+
+        // Estilo dos botões + e -
+        const estiloBotaoMais = "background: #16a34a; color: #fff; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center;";
+        const estiloBotaoMenos = "background: #dc2626; color: #fff; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center;";
+
+        // Função para abrir o painel inline com caixas de seleção (checkboxes) e campo de motivo ao lado
+        function abrirPainelInline(painelDiv, itensArray, callbackRemover) {
+          // Se já estiver aberto, fecha
+          if (painelDiv.style.display === 'block') {
+            painelDiv.style.display = 'none';
+            painelDiv.innerHTML = '';
+            return;
+          }
+
+          let html = `
+            <div class="adm-exclusao-caixa">
+              <h4>🗑️ Selecione o que deseja apagar e informe o motivo:</h4>
+              <div class="adm-exclusao-colunas">
+                <div class="adm-lista-opcoes">
+                  <strong>Opções para excluir</strong>
+                  <div class="adm-opcoes-scroll">
+          `;
+
+          itensArray.forEach((obj, idx) => {
+            html += `
+              <label class="adm-opcao-item">
+                <input type="checkbox" name="removerItemInline" value="${idx}">
+                <span>${obj.nome}</span>
+              </label>
+            `;
+          });
+
+          html += `
+                  </div>
+                </div>
+                <div class="adm-motivo">
+                  <label for="motivoExclusaoInline">Motivo da exclusão</label>
+                  <textarea id="motivoExclusaoInline" class="inputMotivoInline" rows="6" placeholder="Explique por que deseja apagar o(s) item(ns)..."></textarea>
+                </div>
+              </div>
+              <div class="adm-acoes-exclusao">
+                <button type="button" class="btnConfirmarInline">Apagar selecionados</button>
+                <button type="button" class="btnCancelarInline">Cancelar</button>
+              </div>
+            </div>
+          `;
+
+          painelDiv.innerHTML = html;
+          painelDiv.style.display = 'block';
+
+          // Ação do botão confirmar exclusão
+          painelDiv.querySelector('.btnConfirmarInline').onclick = function() {
+            const selecionados = Array.from(
+              painelDiv.querySelectorAll('input[name="removerItemInline"]:checked')
+            ).map(function(input) {
+              return parseInt(input.value, 10);
+            });
+            const motivoTxt = painelDiv.querySelector('.inputMotivoInline').value.trim();
+
+            if (selecionados.length === 0) {
+              alert("Por favor, marque pelo menos uma opção para apagar.");
+              return;
+            }
+            if (motivoTxt === "") {
+              alert("Por favor, informe o motivo da exclusão.");
+              return;
+            }
+
+            painelDiv.style.display = 'none';
+            painelDiv.innerHTML = '';
+            callbackRemover(selecionados, motivoTxt);
+          };
+
+          // Ação do botão cancelar
+          painelDiv.querySelector('.btnCancelarInline').onclick = function() {
+            painelDiv.style.display = 'none';
+            painelDiv.innerHTML = '';
+          };
+        }
+
+        // 1. Configurar botões + e - nas categorias de Equipamentos Físicos
+        document.querySelectorAll('.card-tecnologia').forEach(function(secaoTech) {
+          const containerControles = secaoTech.querySelector('.controles-adm-secao');
+          const listaDetalhada = secaoTech.querySelector('.lista-detalhada');
+          const painelInline = secaoTech.querySelector('.painel-exclusao-inline');
+
+          if (containerControles && listaDetalhada && painelInline) {
+            containerControles.style.display = 'flex';
+
+            const btnMais = document.createElement('button');
+            btnMais.type = 'button';
+            btnMais.textContent = '+';
+            btnMais.title = 'Adicionar equipamento';
+            btnMais.style.cssText = estiloBotaoMais;
+
+            const btnMenos = document.createElement('button');
+            btnMenos.type = 'button';
+            btnMenos.textContent = '−';
+            btnMenos.title = 'Abrir painel para remover equipamento';
+            btnMenos.style.cssText = estiloBotaoMenos;
+
+            // Ação de ADICIONAR (+)
+            btnMais.onclick = function() {
+              const nomeEquip = prompt("Nome do novo equipamento:");
+              if (!nomeEquip) return;
+              const descEquip = prompt("Descrição do equipamento:");
+              if (!descEquip) return;
+              const linkEquip = prompt("Cole aqui o link (URL) da página que vai ser redirecionada:") || "#";
+
+              const novoItem = document.createElement('div');
+              novoItem.className = 'item-detalhado';
+              novoItem.innerHTML = `
+                <strong>${nomeEquip}</strong>
+                <p>${descEquip}</p>
+                <a class="link-compra" href="${linkEquip}" target="_blank" rel="noopener noreferrer">🔍 Consultar fornecedor <span aria-hidden="true">↗</span></a>
+              `;
+              listaDetalhada.appendChild(novoItem);
+              alert("Equipamento adicionado com sucesso!");
+            };
+
+            // Ação de REMOVER (-) abrindo painel inline na mesma tela
+            btnMenos.onclick = function() {
+              const itensDom = listaDetalhada.querySelectorAll('.item-detalhado');
+              if (itensDom.length === 0) {
+                alert("Não há itens para remover nesta categoria.");
+                return;
+              }
+
+              const listaParaPainel = [];
+              itensDom.forEach((item, index) => {
+                const titulo = item.querySelector('strong');
+                listaParaPainel.push({
+                  nome: titulo ? titulo.innerText : `Item ${index + 1}`,
+                  elemento: item
+                });
+              });
+
+              abrirPainelInline(painelInline, listaParaPainel, function(indices, motivo) {
+                indices.sort((a, b) => b - a).forEach(function(indice) {
+                  listaParaPainel[indice].elemento.remove();
+                });
+                alert("Item(ns) removido(s) com sucesso!\nMotivo: " + motivo);
+              });
+            };
+
+            containerControles.appendChild(btnMais);
+            containerControles.appendChild(btnMenos);
+          }
+        });
+
+        // 2. Configurar botões + e - na seção de Aplicativos
+        const controlesAppAdm = document.getElementById('controlesAppAdm');
+        const listaFerramentas = document.getElementById('listaFerramentas');
+        const painelExclusaoAppInline = document.getElementById('painelExclusaoAppInline');
+
+        if (controlesAppAdm && listaFerramentas && painelExclusaoAppInline) {
+          controlesAppAdm.style.display = 'flex';
+
+          const btnMaisApp = document.createElement('button');
+          btnMaisApp.type = 'button';
+          btnMaisApp.textContent = '+';
+          btnMaisApp.title = 'Adicionar aplicativo';
+          btnMaisApp.style.cssText = estiloBotaoMais;
+
+          const btnMenosApp = document.createElement('button');
+          btnMenosApp.type = 'button';
+          btnMenosApp.textContent = '−';
+          btnMenosApp.title = 'Abrir painel para remover aplicativo';
+          btnMenosApp.style.cssText = estiloBotaoMenos;
+
+          btnMaisApp.onclick = function() {
+            const nomeApp = prompt("Nome do novo aplicativo ou site:");
+            if (!nomeApp) return;
+            const categoria = prompt("Categoria (digite: visual, auditiva, motora ou estudos):") || "estudos";
+            const descApp = prompt("Descrição curta do aplicativo:");
+            if (!descApp) return;
+            const linkApp = prompt("Cole aqui o link (URL) da página que vai ser redirecionada:") || "#";
+
+            const novoCard = document.createElement('article');
+            novoCard.className = 'card-app';
+            novoCard.dataset.categoria = categoria.toLowerCase().trim();
+            novoCard.innerHTML = `
+              <div class="app-icone" aria-hidden="true">✨</div>
+              <div class="app-conteudo">
+                <span class="tag">${categoria.charAt(0).toUpperCase() + categoria.slice(1)} • Adicionado</span>
+                <h3>${nomeApp}</h3>
+                <p>${descApp}</p>
+                <a class="botao pequeno" href="${linkApp}" target="_blank" rel="noopener noreferrer">Acessar <span aria-hidden="true">↗</span></a>
+              </div>
+            `;
+            listaFerramentas.appendChild(novoCard);
+            alert("Aplicativo adicionado com sucesso!");
+          };
+
+          btnMenosApp.onclick = function() {
+            const cardsDom = listaFerramentas.querySelectorAll('.card-app');
+            if (cardsDom.length === 0) {
+              alert("Não há aplicativos para remover.");
+              return;
+            }
+
+            const listaParaPainel = [];
+            cardsDom.forEach((card, index) => {
+              const h3 = card.querySelector('h3');
+              listaParaPainel.push({
+                nome: h3 ? h3.innerText : `Aplicativo ${index + 1}`,
+                elemento: card
+              });
+            });
+
+            abrirPainelInline(painelExclusaoAppInline, listaParaPainel, function(indices, motivo) {
+              indices.sort((a, b) => b - a).forEach(function(indice) {
+                listaParaPainel[indice].elemento.remove();
+              });
+              alert("Aplicativo(s) removido(s) com sucesso!\nMotivo: " + motivo);
+            });
+          };
+
+          controlesAppAdm.appendChild(btnMaisApp);
+          controlesAppAdm.appendChild(btnMenosApp);
+        }
+      })();
+    </script>
+</body>
+</html>
